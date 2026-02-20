@@ -7,7 +7,7 @@ const { lastMessage, connected, messages } = useGatewayBroadcast(['receive-messa
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100 p-6">
       <div className="max-w-2xl mx-auto space-y-6">
-        <h1 className="text-2xl font-semibold">Realtime Gateway – Frontend</h1>
+        <h1 className="text-2xl font-semibold">OATRx Broadcasting</h1>
 
         <div
           className={`rounded-lg border px-4 py-3 ${
@@ -17,14 +17,14 @@ const { lastMessage, connected, messages } = useGatewayBroadcast(['receive-messa
           }`}
         >
           <span className="inline-block w-2 h-2 rounded-full mr-2 bg-current animate-pulse" />
-          {connected ? 'Connected to gateway' : 'Disconnected'}
+          {connected ? 'Connected to OATRx Broadcasting' : 'Disconnected'}
         </div>
 
         <section>
           <h2 className="text-lg font-medium text-gray-300 mb-2">Broadcasts received</h2>
           {messages.length === 0 ? (
             <p className="text-gray-500 text-sm">
-              Send a broadcast from the admin dashboard (http://localhost:6001/admin) to see events here.
+              Send a broadcast from the OATRx Broadcasting admin dashboard to see events here.
             </p>
           ) : (
             <ul className="space-y-3">

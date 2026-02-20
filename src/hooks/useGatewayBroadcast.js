@@ -5,7 +5,7 @@ const GATEWAY_URL = import.meta.env.VITE_GATEWAY_URL || 'http://localhost:6001'
 const GATEWAY_ROOM = import.meta.env.VITE_GATEWAY_ROOM || '' // e.g. "54545" – join this room to receive room-targeted broadcasts
 
 /**
- * Connect to the Realtime Gateway and listen for broadcast events.
+ * Connect to OATRx Broadcasting and listen for broadcast events.
  * @param {string | string[]} eventNames - Event name(s) to listen for (default: receive-message). Use same as admin "Event Name", e.g. "pharmacy-notifications"
  * @returns {{ lastMessage: object | null, connected: boolean, messages: array }}
  */
@@ -27,18 +27,18 @@ export function useGatewayBroadcast(eventNames = 'receive-message') {
       setConnected(true)
       if (GATEWAY_ROOM) {
         socket.emit('join-room', GATEWAY_ROOM)
-        console.log('[Gateway] Joined room:', GATEWAY_ROOM)
+        console.log('[OATRx] Joined room:', GATEWAY_ROOM)
       }
     })
     socket.on('disconnect', () => setConnected(false))
     socket.on('connect_error', (err) => {
       setConnected(false)
-      console.warn('[Gateway] Connection error:', err.message)
+      console.warn('[OATRx] Connection error:', err.message)
     })
 
     // Log every event received (so you can see in console what the server sends)
     socket.onAny((eventName, ...args) => {
-      console.log('[Gateway] Event received:', eventName, args)
+      console.log('[OATRx] Event received:', eventName, args)
     })
 
     const onPayload = (payload) => {
